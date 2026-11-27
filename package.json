@@ -1,0 +1,9 @@
+{
+  "name": "outbound-launch-capacity-model",
+  "version": "0.1.0",
+  "description": "Capacity and funnel model for launching an outbound motion from nothing: domains, mailboxes, warm-up ramp, ICP tiers and your own conversion rates.",
+  "bin": { "launch-model": "src/cli.js" },
+  "scripts": { "test": "node --test test/" },
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}

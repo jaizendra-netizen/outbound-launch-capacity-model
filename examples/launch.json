@@ -1,0 +1,16 @@
+{
+  "start_date": "2026-01-05",
+  "domains": 3,
+  "mailboxes_per_domain": 2,
+  "daily_cap_per_mailbox": 30,
+  "warmup_start": 5,
+  "warmup_step": 5,
+  "send_days": [1, 2, 3, 4, 5],
+  "sequence_steps": 3,
+  "tiers": [
+    { "name": "Tier 1 (1:1)", "contacts": 40 },
+    { "name": "Tier 2 (1:few)", "contacts": 200 },
+    { "name": "Tier 3 (pool)", "contacts": 600 }
+  ],
+  "rates": { "reply_rate": 0.04, "positive_share_of_replies": 0.3, "meeting_share_of_positive": 0.5 }
+}
