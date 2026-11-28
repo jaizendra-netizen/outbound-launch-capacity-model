@@ -1,0 +1,10 @@
+{
+  "name": "outbound-launch-capacity-model",
+  "description": "Node.js model for launching outbound from nothing: domains, mailboxes, warm-up ramp, ICP tiers and your own conversion rates give send capacity, tier start dates and expected meetings. No dependencies",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

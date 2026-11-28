@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>outbound-launch-capacity-model | OneGTMLab</title>
+<meta name="description" content="Node.js model for launching outbound from nothing: domains, mailboxes, warm-up ramp, ICP tiers and your own conversion rates give send capacity, tier start dates and expected meetings. No dependencies">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">outbound-launch-capacity-model</h1>
+<p dir="auto">How fast can an outbound motion go live when you start from nothing: no sending domains, no inboxes, no warmed reputation, no<br>
+scored list? This is a small model for the planning step. Give it your <strong>domains, mailboxes, per-mailbox cap and warm-up ramp</strong>, the<br>
+<strong>number of emails in your sequence</strong>, your <strong>ICP tiers</strong> in priority order and the <strong>conversion rates you believe</strong>, and it prints:</p>
+<ul dir="auto">
+<li>a day-by-day send schedule (weekends skipped) and the day you reach full capacity;</li>
+<li>how many prospects the mailboxes can start in the horizon (each prospect uses one email per sequence step);</li>
+<li>the day each tier (Tier 1 first) is fully started;</li>
+<li>the expected replies, positive replies and meetings for those prospects from your own rates.</li>
+</ul>
+<p dir="auto">It ships <strong>no default rates and no "safe" volume</strong>. Every number comes from your config; the <code class="notranslate">funnel</code> command refuses to run without a<br>
+<code class="notranslate">rates</code> block. Output is a planning model, not a forecast. Node.js 18+, no dependencies.</p>
+<p dir="auto">The sequence of work it models (infrastructure first, then enrichment and ICP tiers, then signal-triggered sequences) follows the<br>
+steps in this write-up of a <a href="https://www.onegtmlab.dev/case-studies/zero-infrastructure-to-a-live-signal-based-outbound-motion-in-30-days-zero-sdr-hires">30-day signal-based outbound launch</a>.</p>
+<h2 dir="auto">Use</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">node src/cli.js check examples/launch.json
+node src/cli.js capacity examples/launch.json --days 30
+node src/cli.js tiers examples/launch.json --days 60
+node src/cli.js funnel examples/launch.json --json</pre></div>
+<div class="highlight highlight-source-json" dir="auto"><pre class="notranslate">{
+  <span class="pl-ent">"start_date"</span>: <span class="pl-s"><span class="pl-pds">"</span>2026-01-05<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"domains"</span>: <span class="pl-c1">3</span>, <span class="pl-ent">"mailboxes_per_domain"</span>: <span class="pl-c1">2</span>, <span class="pl-ent">"daily_cap_per_mailbox"</span>: <span class="pl-c1">30</span>,
+  <span class="pl-ent">"warmup_start"</span>: <span class="pl-c1">5</span>, <span class="pl-ent">"warmup_step"</span>: <span class="pl-c1">5</span>, <span class="pl-ent">"send_days"</span>: [<span class="pl-c1">1</span>,<span class="pl-c1">2</span>,<span class="pl-c1">3</span>,<span class="pl-c1">4</span>,<span class="pl-c1">5</span>],
+  <span class="pl-ent">"sequence_steps"</span>: <span class="pl-c1">3</span>,
+  <span class="pl-ent">"tiers"</span>: [{ <span class="pl-ent">"name"</span>: <span class="pl-s"><span class="pl-pds">"</span>Tier 1 (1:1)<span class="pl-pds">"</span></span>, <span class="pl-ent">"contacts"</span>: <span class="pl-c1">40</span> }],
+  <span class="pl-ent">"rates"</span>: { <span class="pl-ent">"reply_rate"</span>: <span class="pl-c1">0.04</span>, <span class="pl-ent">"positive_share_of_replies"</span>: <span class="pl-c1">0.3</span>, <span class="pl-ent">"meeting_share_of_positive"</span>: <span class="pl-c1">0.5</span> }
+}</pre></div>
+<p dir="auto">The example values are placeholders to show the shape. The ramp is linear (<code class="notranslate">warmup_start</code> plus <code class="notranslate">warmup_step</code> per send day, capped at<br>
+<code class="notranslate">daily_cap_per_mailbox</code>); use the limits your mail provider and your own deliverability checks support. <code class="notranslate">rates</code> is an ordered map: each<br>
+stage multiplies the previous count.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">npm <span class="pl-c1">test</span></pre></div>
+<p dir="auto">MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/outbound-launch-capacity-model">github.com/jaizendra-netizen/outbound-launch-capacity-model</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
